@@ -1,5 +1,5 @@
 # Biblioteca ISMA — Registro cumulativo di sviluppo
-Aggiornamento: 30 novembre 2026 | Versione di riferimento: 0.4.4
+Aggiornamento: 30 novembre 2026 | Versione di riferimento: 0.4.4 | Perimetro 0.4.5 approvato
 
 ## Metodo
 🟢 Collaudato; 🔵 implementato ma non completamente verificato; 🔴 anomalia; 🟠 miglioramento; ⚪ da implementare o verificare.
@@ -74,13 +74,19 @@ Il registro ricostruisce i requisiti e gli esiti riferiti durante il progetto; n
 - ⚪ Backup PostgreSQL e prova effettiva di ripristino; definire frequenza e conservazione.
 - ⚪ Test carico e importazione, procedure operative e formazione operatori.
 
-## 11. Priorità proposta per 0.4.5
-1. Ripristinare ricerca indipendente e diciture contestuali.
-2. Prestito/rinnovo/restituzione dalle schede con informazioni sul prestito attivo.
-3. Riprodurre e risolvere anomalia rinnovo monografia.
-4. Correggere export e diciture versione.
-5. Eseguire regressione di tutte le funzionalità interessate e aggiornare il registro.
-Le altre funzionalità restano nel backlog; nessuna viene cancellata. Priorità da confermare con l'utente. Sicurezza e backup restano condizioni necessarie prima dei dati reali.
+## 11. Perimetro approvato per 0.4.5 — da implementare e collaudare
+- ⚪ Schede dettagliate pop-up per monografie, testate, fascicoli, articoli e utenti, accessibili direttamente da ogni risultato senza selezione ridondante.
+- ⚪ Consultazione iniziale in sola lettura; modifica esplicita, eliminazione con conferma e tutela dello storico; messaggi di esito; conservazione della ricerca e aggiornamento dei risultati.
+- ⚪ Monografie e fascicoli: prestito, restituzione, rinnovo, storico e dati dei prestiti attivi nella scheda; gestione copie multiple e sola consultazione; sincronizzazione con Prestiti.
+- ⚪ Testate: visualizza/aggiungi fascicoli; fascicoli: visualizza/aggiungi articoli; articoli: accesso al fascicolo; utenti: prestiti attivi e storico.
+- ⚪ Albero espandibile Testata → Fascicoli → Articoli, apertura schede per nodo, inserimento contestuale con riferimenti e progressivi automatici, conservazione espansioni, ricerca trasversale.
+- 🔴 Ricerche indipendenti risorsa/utente, messaggi distinti, etichette contestuali e ricerca fascicoli per anno/numero/collocazione.
+- 🔴 Diagnosi rinnovo monografia: mostrare scadenza precedente e nuova; verificare incremento esatto di 30 giorni (7 per fascicoli).
+- 🔴 Export: versione/data, Prestabile, tipologia risorsa, date native, stato prestito, intestazioni, indicatore elaborazione.
+- 🔴 Allineare diciture versione e Informazioni.
+- ⚪ Regressione delle funzionalità esistenti, incluse anteprima inventari e ISBN già presente come funzione da verificare.
+- Fuori perimetro: importazione definitiva, ampliamento ISBN, Dewey completa, revisione etichette, promemoria email. Nessun requisito eliminato.
+- Sicurezza, backup, concorrenza e autorizzazioni restano bloccanti prima dei dati reali. Nessuna modifica schema prevista per la sola navigazione; da verificare.
 
 ## 12. Storico sintetico
 - 0.2.2: deploy, menu, controlli unicità, account operatori.
@@ -88,3 +94,5 @@ Le altre funzionalità restano nel backlog; nessuna viene cancellata. Priorità 
 - 0.4.0–0.4.1: modifica schede, fascicoli, prestiti, etichette; richieste albero e promemoria.
 - 0.4.2–0.4.3: anteprima inventari e gestione decisioni.
 - 0.4.4: prestiti fascicoli e collaudo ordinario, export; anomalie sopra riportate.
+
+- 0.4.5: perimetro approvato; implementazione e collaudo ancora da completare.
