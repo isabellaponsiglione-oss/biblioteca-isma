@@ -1,10 +1,10 @@
 # BIBLIOTECA ISMA
 ## Registro permanente dei requisiti, dello sviluppo e del collaudo
 
-Revisione del registro: 1.1
-Data: 2 dicembre 2026
+Revisione del registro: 1.2
+Data: 4 dicembre 2026
 Versione attuale dell'applicazione: 0.4.5
-Prossima versione prevista: 0.4.6
+Prossima versione: 0.4.6 — candidata al collaudo, non pubblicata
 Ambiente: COLLAUDO
 
 ## 1. FINALITÀ DEL REGISTRO
@@ -799,3 +799,46 @@ Le altre funzionalità restano nel backlog; nessuna viene cancellata. Priorità 
 - 0.4.4: prestiti fascicoli e collaudo ordinario, export; anomalie sopra riportate.
 
 FINE DEL REGISTRO
+
+
+## Revisione 1.2 — 4 dicembre 2026 — Passaggio 151
+
+Consegna della candidata al collaudo 0.4.6. Sorgente separato dalla 0.4.5; nessuna modifica a GitHub, Streamlit o Supabase. Non sono state eseguite migrazioni né inseriti dati reali. I requisiti e gli esiti storici restano integralmente conservati. La tabella seguente integra, non annulla, gli stati precedenti: nessuna anomalia è chiusa prima del collaudo effettivo.
+
+| Anomalia | Stato della candidata 0.4.6 | Verifica da effettuare |
+|---|---|---|
+| AN001 | Correzione implementata | Aprire Prestiti e provare entrambe le tipologie |
+| AN002 | Blocco applicativo con lock transazionale | Dismissione con prestito attivo; restituzione e conservazione storico; concorrenza |
+| AN003 | Alias SQL quotati e date Excel | Sei fogli con e senza dati; date, inventari e riferimenti |
+| AN004 | Ripristino JSON, revisione widget e valori corretti | Ripetere D-24-1, esportare, ricaricare e confrontare |
+| AN005 | Riapertura scheda su rerun e refresh pagina | Modifica, prestito, rinnovo, restituzione e chiusura |
+| AN006 | Tabelle selezionabili con pulsante Apri | Ricerca e selezione corretta in tutti i cataloghi |
+| AN007 | Traduzione campi principali; parziale | Controllare ogni schermata, inclusi campi residui |
+| AN008 | ID interni rimossi dalle principali viste | Verificare tutte le schede e storico; ID conservati in export |
+| AN009 | Formattazione date principali | Verificare date in schede, prestiti ed Excel |
+| AN010 | Schede a due colonne e CSS; parziale | Verificare compattezza di tutte le maschere |
+| AN011 | Pulsanti operativi scheda | Provare tutte le azioni |
+| AN012 | Aperta: prestazioni non misurate | Tempi di risposta, grandi volumi, concorrenza |
+| AN013 | Proposta progressivo testata | Inserimento, unicità, concorrenza |
+| AN014 | Sei categorie esatte, nessuna riclassificazione automatica | Creazione, modifica, export, categorie storiche |
+| AN015 | Elenco paginato utenti senza ricerca | Pagine, ricerca, aggiornamento |
+| AN016 | Liste cumulative separate per tipo etichetta | Ricerca multipla, aggiunta, rimozione, svuotamento |
+| AN017 | Tre modelli verticali con griglia e intestazione; misure provvisorie | Stampa 100%, confronto con originale e calibrazione |
+| AN018 | Versione aggiornata; retrocompatibilità JSON 0.4.3 | Verificare titoli, nomi file, informazioni |
+| AN019 | Normalizzazione nelle viste principali; parziale | Verificare campi nulli in tutte le viste |
+| AN020 | Ricerca utenti e risorse indipendente | Ricercare separatamente, registrare prestito |
+| AN021 | Navigazione collegata tramite schede e ricerca trasversale | Testata-fascicolo-articolo e ritorno, espansioni |
+
+### Ulteriori interventi e limiti
+- Ricerca avanzata monografie, collocazioni maiuscole, protezione copie e disponibilità durante prestito, esportazione selettiva e protezione da formule.
+- Inventario: esclusione esplicita di duplicati nell’anteprima, segnalazione registri di scarico e righe senza titolo, correzione dei campi bibliografici nelle collisioni, ripristino JSON compatibile. Rimangono da ampliare correzione delle anomalie non associate a collisioni, ricalcolo completo di tutte le anomalie e confronto con Supabase. Importazione definitiva disabilitata.
+- Etichette: proporzioni ricostruite dal modello Excel, non equivalenza tipografica certificata. Formati stretti 13×5, larghi 8×4, intermedi 10×2; misure modificabili e font PDF sostitutivi. Necessaria prova fisica.
+- Restano aperti i requisiti non verificati: monografie solo consultazione (schema da confermare), Dewey completa, vincoli e progressivi concorrenti, sicurezza, backup/ripristino, audit, importazione Access/Excel/SBN, promemoria, prestazioni e autorizzazione all’uso reale. Non si dichiara completato l’intero perimetro originario.
+
+### Verifiche locali realmente eseguite
+- Compilazione Python: superata.
+- Sette test locali: compilazione, date/valori/ID, generazione PDF multipagina per tre modelli, validazione correzioni, lettura registro sintetico e collisioni, alias export e conversione date su tabella vuota, durate e blocco prestiti con connessione simulata. Tutti superati.
+- Non disponibili Streamlit e psycopg nell’ambiente locale: nessun test di integrazione UI/PostgreSQL, nessuna verifica SQL su database reale, nessun collaudo fisico delle etichette. I test locali non certificano la sicurezza.
+
+### Passaggio successivo
+152: caricare app_v046.py in isma_app/ senza sovrascrivere app_v045.py; sostituire il registro con questa revisione, conservando la cronologia Git. 153: app Streamlit separata, stesso ambiente demo e configurazione Secrets esistente, senza pubblicare credenziali. 154: collaudo con soli dati fittizi, iniziando dalle quattro anomalie bloccanti. 155: registrare esiti e aggiornare gli stati esclusivamente sulla base delle prove.
